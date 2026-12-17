@@ -38,11 +38,13 @@ const tasks = []; // ändra inte namnet på denna variabel
 const express = require('express');
 const app = express();
 app.use(express.json());
+
 /* ** Uppgift 2:
  * Skapa endpointen GET /tasks.
  * Svaret ska bestå av hela tasks-arrayen, dvs. *alla* tasks.
  
  * Skriv din kod här nedanför: ** */
+
 app.get('/tasks', (req, res) => {
   res.json(tasks);
 });
@@ -59,6 +61,7 @@ app.get('/tasks', (req, res) => {
  * Annars ska servern svara med den skapade uppgiften och en statuskod som visar att något har skapats.
  *
  * Skriv din kod här nedanför: ** */
+
 app.post('/tasks', (req, res) => {
   const { title, dueDate } = req.body;
 
@@ -76,12 +79,14 @@ app.post('/tasks', (req, res) => {
   tasks.push(newTask);
   res.status(201).json(newTask);
 });
+
 /* ** Uppgift 4:
  * Skapa en GET-endpoint för att hämta *en* task.
  * Id för önskad task ska tas emot som en url-parameter.
  * Servern ska svara med den task som hittas, eller med en lämplig felkod om ingen task med det id:t finns.
  *
  * Skriv din kod här nedanför: ** */
+
 app.get('/tasks/:id', (req, res) => {
   const task = tasks.find(t => t.id === req.params.id);
 
