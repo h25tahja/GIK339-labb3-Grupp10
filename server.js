@@ -84,7 +84,6 @@ app.post('/tasks', (req, res) => {
  * Skapa en GET-endpoint för att hämta *en* task.
  * Id för önskad task ska tas emot som en url-parameter.
  * Servern ska svara med den task som hittas, eller med en lämplig felkod om ingen task med det id:t finns.
- *
  * Skriv din kod här nedanför: ** */
 
 app.get('/tasks/:id', (req, res) => {
